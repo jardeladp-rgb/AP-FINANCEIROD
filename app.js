@@ -3,29 +3,26 @@ import { calcularKpis } from './services/financeiro.js';
 import { renderizarTabela } from './components/tabela.js';
 
 async function init() {
-    const dados = await buscarDados();
-    if (dados.length > 0) {
-        const kpis = calcularKpis(dados);
+    try {
+        console.log("Iniciando busca...");
+        const dados = await buscarDados();
         
-        // Atualiza os cards do Dashboard
-        document.getElementById('vendas-brl').innerText = `R$ ${kpis.totalVendasBRL.toLocaleString()}`;
-        document.getElementById('vendas-usd').innerText = `$ ${kpis.totalVendasUSD.toFixed(2)}`;
-        document.getElementById('comissao-pendente').innerText = `R$ ${kpis.comissaoPendente.toLocaleString()}`;
-        
-        renderizarTabela(dados);
-        
-        document.getElementById('btn-relatorio').onclick = () => emitirRelatorio(dados);
+        if (dados && dados.length > 0) {
+            const kpis = calcularKpis(dados);
+            
+            // Preenche os números no Dashboard
+            document.getElementById('vendas-brl').innerText = `R$ ${kpis.totalVendasBRL.toLocaleString('pt-BR')}`;
+            document.getElementById('vendas-usd').innerText = `$ ${kpis.totalVendasUSD.toFixed(2)}`;
+            document.getElementById('comissao-pendente').innerText = `R$ ${kpis.comissaoPendente.toLocaleString('pt-BR')}`;
+            
+            // Desenha a tabela
+            renderizarTabela(dados);
+        } else {
+            console.error("Nenhum dado encontrado na planilha.");
+        }
+    } catch (err) {
+        console.error("Erro no App:", err);
     }
-}
-
-function emitirRelatorio(dados) {
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF();
-    doc.text('RELATÓRIO FINANCEIRO', 10, 10);
-    dados.forEach((item, i) => {
-        doc.text(`${item.CLIENTE}: R$ ${item.VALOR_BRL}`, 10, 20 + (i * 10));
-    });
-    doc.save('financeiro.pdf');
 }
 
 init();

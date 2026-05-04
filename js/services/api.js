@@ -2,7 +2,7 @@
 
 export async function buscarDados() {
   // AQUI você cola a URL que copiou no Google após clicar em "Implantar"
-  const URL_GAS = 'https://script.google.com/macros/s/AKfycbyJdYB4P_B1KRQ6v-Tne2Uwxl2yfTJkckWMvJBfFaQ12mE8abTjd9F0KmeMLoy9YMjqbw/exec';
+  const URL_GAS = 'https://script.google.com/macros/s/AKfycbxNng_n5PQL885XfEb9xmf95_RINTonzVMMudiHl9TCvIpbMTfvoluCKvKhGCzdiFndHA/exec';
 
   try {
     const response = await fetch(URL_GAS);
